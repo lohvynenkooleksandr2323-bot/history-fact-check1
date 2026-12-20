@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Інтерактивний історичний тренажер: факт, міф чи маніпуляція? Незалежність України 1991 року.">
+<title>Факт чи фейк? Незалежність 1991</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#5b6578;--line:#dce2ec;--accent:#2457c5;--soft:#eaf0ff;--good:#137547;--bad:#b42318;--shadow:0 12px 34px #18264a12}
+[data-theme="dark"]{--bg:#111827;--panel:#1d293b;--ink:#f2f5fb;--muted:#b5c0d2;--line:#3b4a61;--accent:#91b4ff;--soft:#293b5d;--good:#64d69b;--bad:#ff938b;--shadow:0 12px 34px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:auto;padding:24px 18px 60px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-size:.9rem;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tools{display:flex;gap:8px;flex-wrap:wrap}button,select{font:inherit}
+.tool,.choice,.primary,.secondary{border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--panel);color:var(--ink);cursor:pointer}
+.tool:hover,.choice:hover,.secondary:hover{border-color:var(--accent)}
+.hero{padding:35px 0 20px}.eyebrow{color:var(--accent);font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:10px 0 14px;letter-spacing:-.04em}
+.lead{font-size:1.12rem;color:var(--muted);max-width:690px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow);margin:18px 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stat{background:var(--soft);border-radius:12px;padding:9px 13px;font-size:.92rem}
+.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:750;padding:13px 20px}.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{font-weight:650}.progressline{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 7px}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+.question-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem}
+.statement{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.35;font-weight:750;margin:24px 0}
+.sourcehint{font-size:.94rem;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.choice{font-weight:750;padding:14px 8px}.choice:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.choice[aria-pressed="true"]{background:var(--soft);border:2px solid var(--accent)}
+.feedback{border-radius:14px;padding:16px;margin:16px 0;background:var(--soft)}.feedback.good{border-left:5px solid var(--good)}.feedback.bad{border-left:5px solid var(--bad)}
+.feedback h3{margin:0 0 6px}.feedback p{margin:7px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:20px}
+.small{font-size:.9rem;color:var(--muted)}a{color:var(--accent);text-underline-offset:3px}
+.hidden{display:none!important}.result{text-align:center}.score{font-size:3rem;font-weight:850;line-height:1.1;color:var(--accent)}
+.level{display:inline-block;background:var(--soft);padding:7px 13px;border-radius:99px;font-weight:800;margin:10px}
+.algorithm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0;list-style:none;counter-reset:steps}.algorithm li{counter-increment:steps;background:var(--soft);padding:14px;border-radius:12px}.algorithm li:before{content:counter(steps) ". ";font-weight:850;color:var(--accent)}
+footer{color:var(--muted);font-size:.88rem;margin-top:30px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:600px){.choices{grid-template-columns:1fr}.choice{text-align:left}.algorithm{grid-template-columns:1fr}.wrap{padding:16px 13px 40px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand">Історичний фактчек · 1991</div>
+ <div class="tools">
+  <button class="tool" id="fontBtn" type="button" aria-label="Збільшити шрифт">A+</button>
+  <button class="tool" id="themeBtn" type="button">Темна тема</button>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow">Медіаграмотність · Історія України · 11 клас</div>
+ <h1>Факт чи фейк?<br>Незалежність 1991</h1>
+ <p class="lead">У стрічці новин не все є правдою. Перевір шість тверджень про проголошення незалежності України та референдум 1 грудня 1991 року. Твоя мета — не вгадати, а навчитися перевіряти.</p>
+ <div class="stats"><span class="stat">⏱ 10–15 хвилин</span><span class="stat">▣ 6 тверджень</span><span class="stat">★ Без реєстрації</span></div>
+ <button class="primary" id="startBtn" type="button">Почати перевірку →</button>
+</section>
+<section class="panel hidden" id="quiz" aria-live="polite">
+ <div class="question-meta"><span id="counter">Твердження 1 із 6</span><span id="scoreNow">Бали: 0</span></div>
+ <div class="progressline" role="progressbar" aria-label="Прогрес" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress"><div class="bar" id="bar"></div></div>
+ <div class="statement" id="statement"></div>
+ <p class="sourcehint" id="context"></p>
+ <div class="choices" role="group" aria-label="Оберіть оцінку твердження">
+  <button class="choice" data-answer="fact" type="button" aria-pressed="false">✓ Факт</button>
+  <button class="choice" data-answer="myth" type="button" aria-pressed="false">✕ Міф</button>
+  <button class="choice" data-answer="manipulation" type="button" aria-pressed="false">⚠ Маніпуляція</button>
+ </div>
+ <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+ <div class="actions"><span class="small" id="tip">Підказка: подумай, хто автор і на які докази він спирається.</span><button class="primary" id="nextBtn" type="button" disabled>Наступне →</button></div>
+</section>
+<section class="panel hidden result" id="result">
+ <div class="eyebrow">Перевірку завершено</div><h2>Твій результат</h2>
+ <div class="score" id="finalScore">0/6</div><div class="level" id="level">Новачок</div>
+ <p id="resultText"></p>
+ <h3>Твій алгоритм перевірки</h3>
+ <ol class="algorithm">
+  <li><b>Хто автор?</b><br>Перевір, хто опублікував повідомлення та чи має він компетентність.</li>
+  <li><b>Які докази?</b><br>Шукай документи, статистику, конкретні дати й першоджерела.</li>
+  <li><b>Що кажуть інші?</b><br>Зістав твердження з кількома незалежними надійними джерелами.</li>
+  <li><b>Яка мета?</b><br>Зверни увагу на емоційні слова, замовчування фактів і спроби вплинути на тебе.</li>
+ </ol>
+ <div class="actions"><button class="secondary" id="reviewBtn" type="button">Переглянути відповіді</button><button class="primary" id="restartBtn" type="button">Пройти ще раз ↻</button></div>
+</section>
+<section class="panel hidden" id="review">
+ <h2>Розбір тверджень</h2><div id="reviewList"></div>
+</section>
+</main>
+<footer>
+ <b>Джерела для перевірки</b>
+ <ul>
+  <li><a href="https://zakon.rada.gov.ua/laws/show/1427-12#Text" target="_blank" rel="noopener">Верховна Рада України — Акт проголошення незалежності України (24.08.1991)</a></li>
+  <li><a href="https://uinp.gov.ua/index.php/istorychnyy-kalendar/gruden/1/1991-vseukrayinskyy-referendum-ta-vybory-prezydenta-ukrayiny" target="_blank" rel="noopener">Український інститут національної пам’яті — референдум і вибори 1 грудня 1991 року</a></li>
+  <li><a href="https://www.cvk.gov.ua/wp-content/uploads/2020/06/2012_3_Visnik_Cvk.pdf" target="_blank" rel="noopener">Центральна виборча комісія — історичні матеріали про вибори та референдум</a></li>
+  <li><a href="https://www.president.gov.ua/news/ugoda-pro-spivrobitnictvo-u-sferi-bezpeki-mizh-ukrayinoyu-ta-92009" target="_blank" rel="noopener">Президент України — згадка про визнання незалежності Польщею 2 грудня 1991 року</a></li>
+ </ul>
+ <p>Навчальний матеріал. Перед використанням учитель може звірити дані з підручником і першоджерелами.</p>
+</footer>
+</div>
+<script>
+const items=[
+{type:"fact",statement:"24 серпня 1991 року Верховна Рада УРСР ухвалила Акт проголошення незалежності України.",context:"Перевір дату й текст документа в офіційній базі законодавства.",why:"Це факт. Акт було ухвалено 24 серпня 1991 року. У документі проголошено незалежність України та створення самостійної держави.",check:"Відкрий текст Акта на сайті Верховної Ради й перевір дату та формулювання.",source:"https://zakon.rada.gov.ua/laws/show/1427-12#Text"},
+{type:"myth",statement:"На референдумі 1 грудня 1991 року незалежність підтримали лише західні області України.",context:"Твердження узагальнює результати голосування за регіонами.",why:"Це міф. Акт підтримали в усіх 27 адміністративних регіонах. Загалом «за» проголосували 90,32% учасників; у Донецькій області — 83,90%, у Луганській — 83,86%.",check:"Порівняй офіційні результати за областями, а не покладайся на узагальнення.",source:"https://uinp.gov.ua/index.php/istorychnyy-kalendar/gruden/1/1991-vseukrayinskyy-referendum-ta-vybory-prezydenta-ukrayiny"},
+{type:"fact",statement:"1 грудня 1991 року одночасно з референдумом відбулися перші вибори Президента України.",context:"Дві загальнонаціональні події відбулися в один день.",why:"Це факт. У цей день громадяни голосували і щодо підтвердження Акта незалежності, і на перших президентських виборах. Переміг Леонід Кравчук.",check:"Зістав календар виборів та матеріали Центральної виборчої комісії.",source:"https://www.cvk.gov.ua/wp-content/uploads/2020/06/2012_3_Visnik_Cvk.pdf"},
+{type:"myth",statement:"Результати референдуму 1991 року були сфальсифіковані, адже незалежність підтримали не в усіх регіонах.",context:"У повідомленні наведено гучний висновок, але немає доказів.",why:"Це міф. Історичні дані засвідчують підтримку Акта в усіх 27 адміністративних регіонах. Різниця у відсотках між регіонами не є доказом фальсифікації.",check:"Шукай протоколи, архівні дані та незалежні підтвердження. Саме звинувачення не є доказом.",source:"https://uinp.gov.ua/informaciyni-materialy/muzeynykam/informaciyni-materialy/informaciyni-materialy-ukrayinskogo-instytutu-nacionalnoyi-pamyati-do-30-richchya-vseukrainskogo-referendumu-1-grudnya-1991-roku"},
+{type:"fact",statement:"Польща визнала незалежність України 2 грудня 1991 року.",context:"Перевір дату міжнародного визнання за офіційними повідомленнями.",why:"Це факт. Польща була серед перших держав, які визнали незалежність України, зробивши це 2 грудня 1991 року.",check:"Шукай підтвердження на офіційних державних ресурсах України та Польщі.",source:"https://www.president.gov.ua/news/ugoda-pro-spivrobitnictvo-u-sferi-bezpeki-mizh-ukrayinoyu-ta-92009"},
+{type:"manipulation",statement:"СРСР розпався — отже, незалежність України була лише автоматичним наслідком розпаду Союзу, а волевиявлення українців нічого не змінило.",context:"Зверни увагу на слова «лише» та «нічого»: чи не спрощують вони складний процес?",why:"Це маніпуляція. Розпад СРСР був важливим історичним контекстом, але твердження замовчує рішення Верховної Ради 24 серпня та підтвердження незалежності громадянами на референдумі 1 грудня 1991 року.",check:"Віднови послідовність подій: Акт 24 серпня, референдум 1 грудня та подальше міжнародне визнання.",source:"https://zakon.rada.gov.ua/laws/show/1427-12#Text"}
+];
+let index=0,score=0,selected=null,answers=[];
+const $=id=>document.getElementById(id);
+function showQuestion(){selected=null;const q=items[index];$("counter").textContent=`Твердження ${index+1} із ${items.length}`;$("scoreNow").textContent=`Бали: ${score}`;$("statement").textContent=q.statement;$("context").textContent=q.context;$("feedback").classList.add("hidden");$("nextBtn").disabled=true;$("nextBtn").textContent=index===items.length-1?"Побачити результат →":"Наступне →";document.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed","false"));$("bar").style.width=`${index/items.length*100}%`;$("progress").setAttribute("aria-valuenow",index);}
+function choose(answer){if(selected)return;selected=answer;const q=items[index],correct=answer===q.type;if(correct)score++;answers.push({answer,correct});document.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.answer===answer)));const f=$("feedback");f.className="feedback "+(correct?"good":"bad");f.innerHTML=`<h3>${correct?"✓ Правильно!":"Не зовсім. Правильна відповідь: "+label(q.type)}</h3><p>${q.why}</p><p><b>Як перевірити:</b> ${q.check}</p><p><a href="${q.source}" target="_blank" rel="noopener">Відкрити джерело ↗</a></p>`;f.classList.remove("hidden");$("scoreNow").textContent=`Бали: ${score}`;$("nextBtn").disabled=false;}
+function label(t){return {fact:"Факт",myth:"Міф",manipulation:"Маніпуляція"}[t]}
+function finish(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("finalScore").textContent=`${score}/${items.length}`;let level=score>=5?"Верифікатор":score>=3?"Дослідник":"Новачок";$("level").textContent=level;$("resultText").textContent=score>=5?"Чудово! Ти уважно працюєш із твердженнями та доказами.":score>=3?"Гарний результат. Продовжуй зіставляти твердження з першоджерелами.":"Це початок. Переглянь пояснення та спробуй ще раз — важливо не вгадувати, а перевіряти.";$("bar").style.width="100%";$("progress").setAttribute("aria-valuenow",6);}
+$("startBtn").onclick=()=>{$("startBtn").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();$("quiz").scrollIntoView({behavior:"smooth"});};
+document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>choose(b.dataset.answer));
+$("nextBtn").onclick=()=>{if(index<items.length-1){index++;showQuestion()}else finish()};
+$("restartBtn").onclick=()=>{index=0;score=0;answers=[];$("result").classList.add("hidden");$("review").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();$("quiz").scrollIntoView({behavior:"smooth"});};
+$("reviewBtn").onclick=()=>{const list=$("reviewList");list.innerHTML="";items.forEach((q,i)=>{const d=document.createElement("article");d.className="feedback "+(answers[i]?.correct?"good":"bad");const h=document.createElement("h3");h.textContent=`${i+1}. ${label(q.type)} — ${answers[i]?.correct?"твоя відповідь правильна":"твоя відповідь: "+label(answers[i]?.answer)}`;const p=document.createElement("p");p.textContent=q.statement+" "+q.why;const a=document.createElement("a");a.href=q.source;a.target="_blank";a.rel="noopener";a.textContent="Джерело ↗";d.append(h,p,a);list.append(d)});$("review").classList.remove("hidden");$("review").scrollIntoView({behavior:"smooth"});};
+$("themeBtn").onclick=()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";$("themeBtn").textContent=dark?"Світла тема":"Темна тема";};
+let large=false;$("fontBtn").onclick=()=>{large=!large;document.body.style.fontSize=large?"19px":"16px";$("fontBtn").textContent=large?"A−":"A+";};
+</script>
+</body>
+</html>
